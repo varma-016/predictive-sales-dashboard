@@ -1,0 +1,201 @@
+CustomerID,CustomerName,Segment,SignupDate
+C001,Suresh Singh,Consumer,2024-11-20
+C002,Meena Nair,Home Office,2024-07-30
+C003,Kiran Gupta,Corporate,2024-10-11
+C004,Kavita Roy,Corporate,2024-02-27
+C005,Rahul Shah,Consumer,2024-04-30
+C006,Priya Sharma,Consumer,2024-10-16
+C007,Rajesh Rao,Consumer,2024-03-19
+C008,Divya Sharma,Home Office,2024-02-19
+C009,Rajesh Prasad,Corporate,2024-01-05
+C010,Ramesh Chatterjee,Corporate,2024-05-02
+C011,Kiran Reddy,Consumer,2024-02-05
+C012,Vikram Sinha,Home Office,2024-11-29
+C013,Harish Sinha,Home Office,2024-09-12
+C014,Ramesh Mehta,Consumer,2024-06-11
+C015,Vikram Gupta,Consumer,2024-08-14
+C016,Harish Sen,Consumer,2024-10-11
+C017,Rahul Choudhury,Consumer,2024-10-14
+C018,Nehal Vyas,Corporate,2024-06-09
+C019,Divya Nair,Consumer,2024-11-10
+C020,Meena Reddy,Consumer,2024-03-03
+C021,Anjali Gill,Corporate,2024-05-23
+C022,Rahul Chatterjee,Consumer,2024-07-05
+C023,Gaurav Deshmukh,Consumer,2024-01-21
+C024,Nitin Vyas,Consumer,2024-05-31
+C025,Manish Iyer,Consumer,2024-10-28
+C026,Priya Kulkarni,Corporate,2024-08-08
+C027,Harish Verma,Consumer,2024-10-23
+C028,Jyoti Rao,Corporate,2024-10-12
+C029,Vijay Nair,Corporate,2024-04-14
+C030,Suresh Trivedi,Consumer,2024-05-30
+C031,Deepika Das,Corporate,2024-06-04
+C032,Rajesh Kulkarni,Consumer,2024-07-19
+C033,Ramesh Gill,Consumer,2024-01-06
+C034,Rahul Bose,Home Office,2024-01-12
+C035,Deepika Chatterjee,Home Office,2024-07-30
+C036,Deepika Reddy,Home Office,2024-05-22
+C037,Vikram Gill,Consumer,2024-01-10
+C038,Ramesh Chatterjee,Consumer,2024-08-12
+C039,Kavita Sen,Corporate,2024-11-04
+C040,Kiran Trivedi,Consumer,2024-11-16
+C041,Aarti Sen,Consumer,2024-05-11
+C042,Vikram Kumar,Consumer,2024-08-16
+C043,Swati Shah,Consumer,2024-06-24
+C044,Rajesh Deshmukh,Home Office,2024-03-22
+C045,Vijay Dubey,Consumer,2024-01-08
+C046,Sunil Gupta,Corporate,2024-07-20
+C047,Sanjay Rao,Consumer,2024-02-19
+C048,Pooja Nair,Corporate,2024-02-07
+C049,Shalini Dubey,Corporate,2024-02-08
+C050,Vijay Das,Consumer,2024-08-12
+C051,Sanjay Pandey,Home Office,2024-03-25
+C052,Rahul Banerjee,Corporate,2024-11-08
+C053,Jyoti Singh,Home Office,2024-09-15
+C054,Suresh Joshi,Home Office,2024-04-30
+C055,Divya Kumar,Corporate,2024-05-19
+C056,Vijay Bose,Home Office,2024-04-07
+C057,Alok Nair,Consumer,2024-02-23
+C058,Jyoti Sharma,Consumer,2024-10-05
+C059,Kavita Dubey,Consumer,2024-03-03
+C060,Harish Nair,Consumer,2024-01-09
+C061,Arjun Singh,Consumer,2024-07-05
+C062,Shalini Joshi,Consumer,2024-04-14
+C063,Amit Roy,Home Office,2024-07-21
+C064,Alok Banerjee,Consumer,2024-09-02
+C065,Alok Gill,Consumer,2024-10-09
+C066,Jyoti Deshmukh,Corporate,2024-07-03
+C067,Gaurav Deshmukh,Consumer,2024-03-18
+C068,Divya Iyer,Home Office,2024-09-15
+C069,Nehal Banerjee,Consumer,2024-09-11
+C070,Pooja Banerjee,Home Office,2024-03-06
+C071,Swati Sharma,Corporate,2024-01-31
+C072,Arjun Mishra,Consumer,2024-11-23
+C073,Anjali Gill,Consumer,2024-05-31
+C074,Nitin Trivedi,Home Office,2024-06-28
+C075,Kiran Patel,Corporate,2024-08-01
+C076,Nitin Shah,Corporate,2024-10-23
+C077,Rahul Roy,Corporate,2024-03-29
+C078,Gaurav Kumar,Consumer,2024-03-05
+C079,Harish Gupta,Consumer,2024-09-28
+C080,Kavita Mishra,Consumer,2024-02-25
+C081,Deepika Nair,Home Office,2024-03-07
+C082,Jyoti Bose,Corporate,2024-04-30
+C083,Rajesh Gill,Consumer,2024-03-01
+C084,Harish Roy,Consumer,2024-08-22
+C085,Ramesh Verma,Consumer,2024-05-12
+C086,Kavita Deshmukh,Consumer,2024-05-25
+C087,Sunil Dubey,Corporate,2024-03-13
+C088,Sunil Singh,Corporate,2024-07-29
+C089,Kiran Kumar,Home Office,2024-06-12
+C090,Amit Shah,Consumer,2024-02-23
+C091,Kiran Shah,Consumer,2024-08-12
+C092,Amit Kumar,Corporate,2024-01-14
+C093,Priya Rao,Corporate,2024-10-29
+C094,Nitin Patel,Corporate,2024-06-16
+C095,Rahul Pandey,Corporate,2024-08-03
+C096,Vikram Kulkarni,Consumer,2024-03-29
+C097,Rajesh Chatterjee,Corporate,2024-09-26
+C098,Meena Gill,Consumer,2024-02-14
+C099,Manish Mishra,Consumer,2024-07-31
+C100,Aarti Mishra,Consumer,2024-05-08
+C101,Rajesh Singh,Consumer,2024-10-14
+C102,Kavita Mehta,Corporate,2024-06-04
+C103,Shalini Mehta,Consumer,2024-04-07
+C104,Jyoti Roy,Corporate,2024-11-05
+C105,Kavita Deshmukh,Home Office,2024-01-07
+C106,Anjali Patel,Consumer,2024-05-10
+C107,Meena Sen,Consumer,2024-10-08
+C108,Kiran Iyer,Corporate,2024-08-27
+C109,Pooja Reddy,Consumer,2024-09-22
+C110,Shalini Joshi,Consumer,2024-07-13
+C111,Sunil Rao,Consumer,2024-10-25
+C112,Sunil Sinha,Consumer,2024-02-25
+C113,Anjali Patel,Home Office,2024-01-04
+C114,Pooja Trivedi,Home Office,2024-11-25
+C115,Rahul Gill,Corporate,2024-08-03
+C116,Deepika Mehta,Home Office,2024-03-29
+C117,Ritu Iyer,Home Office,2024-05-11
+C118,Nitin Patel,Consumer,2024-09-09
+C119,Vijay Sharma,Home Office,2024-05-17
+C120,Vikram Gill,Corporate,2024-04-14
+C121,Sneha Mehta,Home Office,2024-02-22
+C122,Kavita Prasad,Home Office,2024-03-28
+C123,Sanjay Iyer,Consumer,2024-07-04
+C124,Rajesh Patel,Consumer,2024-02-10
+C125,Meena Chatterjee,Consumer,2024-11-01
+C126,Meena Sen,Consumer,2024-11-03
+C127,Priya Shah,Home Office,2024-04-02
+C128,Alok Gill,Home Office,2024-03-06
+C129,Deepika Patel,Consumer,2024-03-17
+C130,Rahul Vyas,Corporate,2024-08-29
+C131,Rahul Bose,Consumer,2024-10-29
+C132,Kavita Vyas,Consumer,2024-08-04
+C133,Vijay Singh,Consumer,2024-02-15
+C134,Kiran Shah,Consumer,2024-02-02
+C135,Priya Bose,Home Office,2024-10-22
+C136,Shalini Kulkarni,Consumer,2024-02-08
+C137,Manish Pandey,Corporate,2024-06-24
+C138,Swati Nair,Corporate,2024-08-20
+C139,Kavita Prasad,Consumer,2024-06-25
+C140,Kiran Nair,Home Office,2024-05-14
+C141,Sanjay Kulkarni,Home Office,2024-01-07
+C142,Sneha Reddy,Consumer,2024-06-24
+C143,Swati Banerjee,Consumer,2024-10-26
+C144,Amit Reddy,Consumer,2024-01-19
+C145,Manish Singh,Consumer,2024-10-26
+C146,Pooja Iyer,Consumer,2024-03-18
+C147,Vikram Gupta,Corporate,2024-06-07
+C148,Nitin Kumar,Corporate,2024-07-30
+C149,Nehal Verma,Consumer,2024-09-13
+C150,Sunil Trivedi,Consumer,2024-02-28
+C151,Ramesh Verma,Home Office,2024-01-24
+C152,Aarti Deshmukh,Consumer,2024-03-07
+C153,Amit Kulkarni,Consumer,2024-02-23
+C154,Sneha Gill,Consumer,2024-10-10
+C155,Nitin Gupta,Home Office,2024-07-20
+C156,Anjali Dubey,Consumer,2024-10-09
+C157,Meena Chatterjee,Corporate,2024-09-14
+C158,Vikram Verma,Corporate,2024-01-28
+C159,Rajesh Prasad,Consumer,2024-06-10
+C160,Rajesh Kulkarni,Corporate,2024-01-13
+C161,Jyoti Nair,Consumer,2024-03-19
+C162,Ritu Nair,Corporate,2024-11-06
+C163,Rahul Deshmukh,Corporate,2024-04-30
+C164,Gaurav Nair,Corporate,2024-11-10
+C165,Amit Sen,Consumer,2024-09-27
+C166,Suresh Nair,Home Office,2024-09-11
+C167,Meena Reddy,Consumer,2024-02-24
+C168,Ramesh Mehta,Consumer,2024-02-19
+C169,Amit Singh,Consumer,2024-10-25
+C170,Nitin Prasad,Corporate,2024-09-17
+C171,Pooja Patel,Corporate,2024-05-27
+C172,Manish Chatterjee,Consumer,2024-09-18
+C173,Shalini Gupta,Corporate,2024-11-11
+C174,Sneha Das,Consumer,2024-11-12
+C175,Nitin Das,Corporate,2024-08-17
+C176,Kavita Rao,Consumer,2024-10-11
+C177,Nehal Banerjee,Corporate,2024-02-20
+C178,Nitin Vyas,Consumer,2024-05-08
+C179,Divya Roy,Home Office,2024-09-14
+C180,Swati Gill,Consumer,2024-08-03
+C181,Jyoti Joshi,Consumer,2024-09-03
+C182,Nitin Mehta,Consumer,2024-11-20
+C183,Deepika Roy,Home Office,2024-06-15
+C184,Aarti Gill,Home Office,2024-05-06
+C185,Aarti Kulkarni,Consumer,2024-07-28
+C186,Vikram Joshi,Corporate,2024-10-08
+C187,Vijay Vyas,Home Office,2024-11-13
+C188,Jyoti Mishra,Corporate,2024-08-11
+C189,Rajesh Trivedi,Corporate,2024-04-11
+C190,Nehal Verma,Consumer,2024-08-08
+C191,Kiran Sharma,Consumer,2024-08-26
+C192,Vijay Sen,Home Office,2024-07-13
+C193,Jyoti Kumar,Home Office,2024-07-13
+C194,Nehal Deshmukh,Corporate,2024-03-17
+C195,Vijay Kulkarni,Consumer,2024-03-03
+C196,Arjun Sharma,Consumer,2024-10-04
+C197,Nitin Nair,Corporate,2024-09-02
+C198,Manish Nair,Home Office,2024-11-13
+C199,Anjali Bose,Home Office,2024-04-24
+C200,Nehal Roy,Corporate,2024-06-25

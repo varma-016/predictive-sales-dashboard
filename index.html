@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Sales Performance Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Gradients for Glassmorphism Glow -->
+    <div class="glow-bg glow-purple"></div>
+    <div class="glow-bg glow-blue"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                </div>
+                <h2>Vertex Analytics</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="summary">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    Executive Summary
+                </button>
+                <button class="nav-item" data-tab="analytics">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    Sales Analytics
+                </button>
+                <button class="nav-item" data-tab="customers">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Customer Intelligence
+                </button>
+                <button class="nav-item" data-tab="predictive">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    Predictive Analytics
+                </button>
+                <button class="nav-item" data-tab="whatif">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    What-If Scenarios
+                </button>
+                <button class="nav-item" data-tab="story">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    Executive Storytelling
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <!-- Theme Toggle -->
+                <div class="theme-toggle">
+                    <span class="toggle-label">Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <!-- Layout Preview Toggle -->
+                <button class="btn-mobile-toggle" id="mobile-toggle-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    <span>Mobile Preview</span>
+                </button>
+                <div class="footer-meta">
+                    <p>Version 2.4 (Enterprise)</p>
+                    <p class="project-tag">BI Portfolio Showcase</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <!-- Top Controls Header -->
+            <header class="dashboard-header">
+                <div class="header-titles">
+                    <h1>Sales Performance Control Center</h1>
+                    <p class="subtitle">Multi-Region & Omnichannel Strategic Intelligence Dashboard</p>
+                </div>
+
+                <!-- Global Filters (Slicers) -->
+                <div class="slicer-panel">
+                    <div class="slicer-item">
+                        <label for="slicer-region">Region</label>
+                        <select id="slicer-region" class="slicer-select">
+                            <option value="All">All Regions</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                        </select>
+                    </div>
+                    <div class="slicer-item">
+                        <label for="slicer-city">City</label>
+                        <select id="slicer-city" class="slicer-select">
+                            <option value="All">All Cities</option>
+                        </select>
+                    </div>
+                    <div class="slicer-item">
+                        <label for="slicer-channel">Sales Channel</label>
+                        <select id="slicer-channel" class="slicer-select">
+                            <option value="All">All Channels</option>
+                            <option value="Online">Online</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Distributor">Distributor</option>
+                        </select>
+                    </div>
+                    <div class="slicer-item">
+                        <label for="slicer-category">Product Category</label>
+                        <select id="slicer-category" class="slicer-select">
+                            <option value="All">All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Executive KPIs Ribbon -->
+            <section class="kpi-ribbon">
+                <!-- Revenue Card -->
+                <div class="kpi-card glass-card">
+                    <div class="kpi-icon-wrapper purple">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <span class="kpi-label">Total Revenue</span>
+                        <h3 class="kpi-val" id="kpi-revenue">₹0.00</h3>
+                        <span class="kpi-trend green" id="kpi-revenue-trend">🟢 ↑ 12.5%</span>
+                    </div>
+                </div>
+
+                <!-- Profit Card -->
+                <div class="kpi-card glass-card">
+                    <div class="kpi-icon-wrapper green">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <span class="kpi-label">Net Profit</span>
+                        <h3 class="kpi-val" id="kpi-profit">₹0.00</h3>
+                        <span class="kpi-sub" id="kpi-profit-margin">Margin: 0.0%</span>
+                    </div>
+                </div>
+
+                <!-- Orders Card -->
+                <div class="kpi-card glass-card">
+                    <div class="kpi-icon-wrapper blue">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <span class="kpi-label">Orders & Avg Value</span>
+                        <h3 class="kpi-val" id="kpi-orders">0</h3>
+                        <span class="kpi-sub" id="kpi-aov">Avg Order: ₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Sales Target Achievement Card -->
+                <div class="kpi-card glass-card">
+                    <div class="kpi-icon-wrapper orange">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="kpi-details">
+                        <span class="kpi-label">Target Achievement</span>
+                        <h3 class="kpi-val" id="kpi-target-pct">0.0%</h3>
+                        <!-- Radial achievement meter -->
+                        <div class="gauge-container">
+                            <div class="gauge-bar" id="gauge-achievement-bar"></div>
+                            <span class="gauge-status" id="gauge-achievement-status">Good</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Health Score Card -->
+                <div class="kpi-card glass-card health-score-card">
+                    <div class="health-score-container">
+                        <div class="radial-progress">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" id="health-circle-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <text x="18" y="20.35" class="percentage" id="kpi-health-score">0</text>
+                            </svg>
+                        </div>
+                        <div class="health-meta">
+                            <span class="kpi-label">Sales Health Score</span>
+                            <span class="health-badge" id="health-label">Excellent</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Tab Content Views -->
+            
+            <!-- VIEW 1: EXECUTIVE SUMMARY -->
+            <div id="tab-view-summary" class="tab-view active">
+                <div class="grid-layout cols-2-1">
+                    <!-- Revenue Trend Chart Card -->
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Monthly Sales Revenue & Targets</h4>
+                            <span class="card-subtitle">Real-time performance trend with 3-month predictive extension</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-revenue-trend"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Panel -->
+                    <div class="visual-card glass-card ai-panel">
+                        <div class="card-header">
+                            <div class="ai-header-title">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="ai-spark-icon"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                                <h4>AI-Generated Key Insights</h4>
+                            </div>
+                            <span class="card-subtitle">Real-time business recommendations & patterns</span>
+                        </div>
+                        <div class="ai-insight-content" id="ai-insight-list">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-layout cols-3">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Sales Share by Region</h4>
+                        </div>
+                        <div class="chart-wrapper compact">
+                            <canvas id="chart-region-share"></canvas>
+                        </div>
+                    </div>
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Category Contribution</h4>
+                        </div>
+                        <div class="chart-wrapper compact">
+                            <canvas id="chart-category-share"></canvas>
+                        </div>
+                    </div>
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Sales Channel Split</h4>
+                        </div>
+                        <div class="chart-wrapper compact">
+                            <canvas id="chart-channel-share"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: SALES ANALYTICS -->
+            <div id="tab-view-analytics" class="tab-view">
+                <div class="grid-layout cols-2">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Top 10 Product Leaderboard</h4>
+                            <span class="card-subtitle">Dynamic rank order based on active slicer options</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-product-leaderboard"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Salesperson Performance vs. Targets</h4>
+                            <span class="card-subtitle">Dynamic regional comparison</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-salesperson-performance"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-layout cols-2-1">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Geographical Sales Performance Breakdown</h4>
+                            <span class="card-subtitle">State & City Drill-Down Hierarchy</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="grid-table" id="table-geography">
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th>State</th>
+                                        <th>City</th>
+                                        <th class="num-col">Revenue</th>
+                                        <th class="num-col">Profit</th>
+                                        <th class="num-col">Margin %</th>
+                                        <th>Performance Rating</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows in JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Omnichannel Revenue Heatmap</h4>
+                            <span class="card-subtitle">Revenue Distribution by Region vs. Category (₹ Lakhs)</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="heatmap-table" id="table-heatmap">
+                                <thead>
+                                    <tr>
+                                        <th>Region</th>
+                                        <th class="num-col">Technology</th>
+                                        <th class="num-col">Furniture</th>
+                                        <th class="num-col">Office Supplies</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows in JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: CUSTOMER INTELLIGENCE -->
+            <div id="tab-view-customers" class="tab-view">
+                <div class="grid-layout cols-2-1">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Pareto 80/20 Revenue Concentration</h4>
+                            <span class="card-subtitle">Identifying key products generating 80% of corporate revenues</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-pareto-analysis"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Customer Retention & Churn Risk</h4>
+                            <span class="card-subtitle">Inactivity-based classification (60/90 days warning threshold)</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-customer-churn"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-layout cols-1">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Profitability Matrix (Product Performance Segments)</h4>
+                            <span class="card-subtitle">Visualizing Unit Price vs. Sales Volume to categorize product stars</span>
+                        </div>
+                        <div class="chart-wrapper large">
+                            <canvas id="chart-profitability-matrix"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: PREDICTIVE ANALYTICS -->
+            <div id="tab-view-predictive" class="tab-view">
+                <div class="predictive-metrics-grid">
+                    <div class="predict-model-card glass-card" id="card-model-linear">
+                        <span class="model-badge">Linear Model</span>
+                        <h5>Linear Regression</h5>
+                        <div class="metric-row"><span>R² Score:</span><strong class="model-r2">0.00</strong></div>
+                        <div class="metric-row"><span>RMSE:</span><strong class="model-rmse">₹0.00</strong></div>
+                        <div class="metric-row"><span>MAE:</span><strong class="model-mae">₹0.00</strong></div>
+                    </div>
+                    <div class="predict-model-card glass-card" id="card-model-tree">
+                        <span class="model-badge">Decision Tree</span>
+                        <h5>Decision Tree Regressor</h5>
+                        <div class="metric-row"><span>R² Score:</span><strong class="model-r2">0.00</strong></div>
+                        <div class="metric-row"><span>RMSE:</span><strong class="model-rmse">₹0.00</strong></div>
+                        <div class="metric-row"><span>MAE:</span><strong class="model-mae">₹0.00</strong></div>
+                    </div>
+                    <div class="predict-model-card glass-card" id="card-model-rf">
+                        <span class="model-badge">Ensemble</span>
+                        <h5>Random Forest</h5>
+                        <div class="metric-row"><span>R² Score:</span><strong class="model-r2">0.00</strong></div>
+                        <div class="metric-row"><span>RMSE:</span><strong class="model-rmse">₹0.00</strong></div>
+                        <div class="metric-row"><span>MAE:</span><strong class="model-mae">₹0.00</strong></div>
+                    </div>
+                    <div class="predict-model-card glass-card best-model-card" id="card-model-best">
+                        <span class="model-badge gold">BEST MODEL</span>
+                        <h5 id="best-model-title">XGBoost Regressor</h5>
+                        <div class="metric-row"><span>R² Score:</span><strong id="best-r2">0.00</strong></div>
+                        <div class="metric-row"><span>RMSE:</span><strong id="best-rmse">₹0.00</strong></div>
+                        <div class="metric-row"><span>Selected:</span><strong>Automated ML Pick</strong></div>
+                    </div>
+                </div>
+
+                <div class="grid-layout">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Long-Term Sales Revenue Forecast (12 Months Out)</h4>
+                            <span class="card-subtitle">Forecasting model projected path with shaded 95% confidence bounds</span>
+                        </div>
+                        <div class="chart-wrapper large">
+                            <canvas id="chart-predictive-forecast"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: WHAT-IF SCENARIOS -->
+            <div id="tab-view-whatif" class="tab-view">
+                <div class="grid-layout cols-1-2">
+                    <!-- Scenario Modeler Inputs -->
+                    <div class="visual-card glass-card scenario-inputs-card">
+                        <div class="card-header">
+                            <h4>Interactive Scenarios</h4>
+                            <span class="card-subtitle">Adjust variables to project revenue & margins</span>
+                        </div>
+                        <div class="sliders-container">
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="slider-growth">Sales Quantity Growth</label>
+                                    <span class="slider-value" id="val-slider-growth">+0%</span>
+                                </div>
+                                <input type="range" id="slider-growth" min="-20" max="50" step="5" value="0" class="control-slider">
+                                <span class="slider-meta">Simulate demand expansion or contraction</span>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="slider-discount">Discount Adjustment</label>
+                                    <span class="slider-value" id="val-slider-discount">+0%</span>
+                                </div>
+                                <input type="range" id="slider-discount" min="-10" max="20" step="2" value="0" class="control-slider">
+                                <span class="slider-meta">Increase or decrease sales promotions</span>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="slider-price">Product Price Adjustment</label>
+                                    <span class="slider-value" id="val-slider-price">+0%</span>
+                                </div>
+                                <input type="range" id="slider-price" min="-15" max="30" step="5" value="0" class="control-slider">
+                                <span class="slider-meta">Simulate price hikes or cuts</span>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <label for="slider-marketing">Marketing Spend Adjustment</label>
+                                    <span class="slider-value" id="val-slider-marketing">+0%</span>
+                                </div>
+                                <input type="range" id="slider-marketing" min="-10" max="50" step="5" value="0" class="control-slider">
+                                <span class="slider-meta">Simulate advertising scale-up effects</span>
+                            </div>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button class="btn-primary" id="btn-reset-scenario">Reset Scenario Modeler</button>
+                    </div>
+
+                    <!-- Scenario Results & Visuals -->
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Scenario Forecast Projections vs. Baseline</h4>
+                            <span class="card-subtitle">Real-time dynamic projection comparison</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-scenario-projection"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scenario KPI Cards -->
+                <div class="grid-layout cols-3">
+                    <div class="kpi-card glass-card scenario-result">
+                        <div class="kpi-details">
+                            <span class="kpi-label">Projected Scenario Revenue</span>
+                            <h3 class="kpi-val" id="scenario-rev">₹0.00</h3>
+                            <span class="kpi-trend" id="scenario-rev-diff">₹0.00 Diff</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-card scenario-result">
+                        <div class="kpi-details">
+                            <span class="kpi-label">Projected Scenario Profit</span>
+                            <h3 class="kpi-val" id="scenario-prof">₹0.00</h3>
+                            <span class="kpi-trend" id="scenario-prof-diff">₹0.00 Diff</span>
+                        </div>
+                    </div>
+                    <div class="kpi-card glass-card scenario-result">
+                        <div class="kpi-details">
+                            <span class="kpi-label">Projected Scenario Margin %</span>
+                            <h3 class="kpi-val" id="scenario-margin">0.0%</h3>
+                            <span class="kpi-trend" id="scenario-margin-diff">0.0% Diff</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 6: EXECUTIVE STORYTELLING -->
+            <div id="tab-view-story" class="tab-view">
+                <div class="grid-layout cols-1">
+                    <div class="visual-card glass-card">
+                        <div class="card-header">
+                            <h4>Executive Narrative & Performance Storytelling</h4>
+                            <span class="card-subtitle">An automated, step-by-step strategic walkthrough of current performance</span>
+                        </div>
+                        
+                        <div class="story-stepper">
+                            <!-- Step 1 -->
+                            <div class="story-step">
+                                <div class="step-badge">Step 1</div>
+                                <div class="step-content">
+                                    <h5>Overall Revenue Trajectory</h5>
+                                    <p id="story-step-1">Loading revenue narrative...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="story-step">
+                                <div class="step-badge">Step 2</div>
+                                <div class="step-content">
+                                    <h5>Key Regional Performance Drivers</h5>
+                                    <p id="story-step-2">Loading regional performance narrative...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3 -->
+                            <div class="story-step">
+                                <div class="step-badge">Step 3</div>
+                                <div class="step-content">
+                                    <h5>Product Contribution Highlights</h5>
+                                    <p id="story-step-3">Loading product contribution narrative...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 4 -->
+                            <div class="story-step">
+                                <div class="step-badge">Step 4</div>
+                                <div class="step-content">
+                                    <h5>Customer Segment Insights</h5>
+                                    <p id="story-step-4">Loading customer segment narrative...</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 5 -->
+                            <div class="story-step">
+                                <div class="step-badge">Step 5</div>
+                                <div class="step-content">
+                                    <h5>Predictive Market Outlook</h5>
+                                    <p id="story-step-5">Loading predictive forecast narrative...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Load data script -->
+    <script src="data.js"></script>
+    <!-- Load main application script -->
+    <script src="app.js"></script>
+</body>
+</html>

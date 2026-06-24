@@ -1,0 +1,16 @@
+ProductID,ProductName,Category,Subcategory,Brand,UnitCost,UnitPrice
+P001,EliteBook Pro 15,Technology,Laptops,ElectroMax,60000,90000
+P002,UltraBook Air 13,Technology,Laptops,ElectroMax,40000,65000
+P003,TabMax 10,Technology,Tablets,ElectroMax,15000,28000
+P004,SmartWatch Active v2,Technology,Accessories,ElectroMax,8000,18000
+P005,Noise-Cancelling Headphones,Technology,Accessories,ElectroMax,5000,12000
+P006,ErgoOffice Executive Chair,Furniture,Chairs,FurniCo,12000,25000
+P007,Task Mesh Chair,Furniture,Chairs,FurniCo,6000,12000
+P008,Standing Desk 60x30,Furniture,Desks,FurniCo,18000,38000
+P009,Classic Wooden Desk,Furniture,Desks,FurniCo,10000,22000
+P010,Metal Filing Cabinet,Furniture,Storage,FurniCo,5000,10000
+P011,Premium Recycled Paper (Case),Office Supplies,Paper,OfficePlus,500,1200
+P012,Heavy Duty Binder (10-Pack),Office Supplies,Binders,OfficePlus,300,800
+P013,Gel Pen Assortment (50-Pack),Office Supplies,Writing Instruments,OfficePlus,200,500
+P014,Dry Erase Board 3x4,Office Supplies,Presentation,OfficePlus,2500,5500
+P015,Desktop Organizer Set,Office Supplies,Accessories,OfficePlus,800,2000
